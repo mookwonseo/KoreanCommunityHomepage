@@ -1,0 +1,238 @@
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--nav-height);
+    background: rgba(10, 22, 40, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.logoIcon {
+    font-size: 1.6rem;
+}
+
+.logoMain {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.logoSub {
+    display: block;
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.03em;
+}
+
+/* Desktop nav */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+}
+
+.navLink {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    transition: all 0.2s;
+}
+
+.navLink:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.adminLink {
+    color: #fde68a !important;
+}
+
+/* Auth section */
+.authSection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* User dropdown */
+.userMenu {
+    position: relative;
+}
+
+.userBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: #fff;
+    transition: background 0.2s;
+}
+
+.userBtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.avatarFallback {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.userName {
+    font-weight: 500;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: rgba(10, 22, 40, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    min-width: 160px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.userMenu:hover .dropdown {
+    display: block;
+}
+
+.dropdownItem {
+    display: block;
+    padding: 11px 16px;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+    transition: background 0.2s;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+}
+
+.dropdownItem:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+}
+
+.signOutBtn {
+    color: #fca5a5 !important;
+}
+
+/* Hamburger (hidden on desktop) */
+.menuToggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+    color: #fff;
+    margin-left: auto;
+}
+
+/* Mobile Nav */
+.mobileNav {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 22, 40, 0.97);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    padding: 24px;
+    gap: 4px;
+    z-index: 200;
+}
+
+.closeBtn {
+    align-self: flex-end;
+    cursor: pointer;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.mobileNavLink {
+    display: block;
+    padding: 14px 16px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    transition: background 0.2s;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    text-align: left;
+    width: 100%;
+}
+
+.mobileNavLink:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .menuToggle:checked~.mobileNav {
+        display: flex;
+    }
+
+    .authSection .btn {
+        display: none;
+    }
+
+    .userMenu {
+        display: none;
+    }
+}
